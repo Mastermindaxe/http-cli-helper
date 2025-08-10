@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use clap::{Parser, command};
 
 #[derive(Parser, Debug)]
@@ -5,15 +7,18 @@ use clap::{Parser, command};
 struct Args {
     /// The file path (relative, absolute)
     #[arg(short, long)]
-    file: String,
+    file: PathBuf,
 
     /// The line in the file of the http request you wish to execute
     #[arg(short, long)]
     line: u64,
 }
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
 
-    println!("http {} {}", args.file, args.line);
+    dbg!(reqwest::blocking::get("https://www.example.com")?.text()?);
+    println!("http {:?} {}", args.file, args.line);
+
+    Ok(())
 }
