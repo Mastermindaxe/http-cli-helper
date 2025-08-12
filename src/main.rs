@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::{fs::File, path::PathBuf};
 
 use clap::{Parser, command};
 
@@ -17,8 +17,10 @@ struct Args {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
 
+    let file = File::open(args.file)?;
+
     dbg!(reqwest::blocking::get("https://www.example.com")?.text()?);
-    println!("http {:?} {}", args.file, args.line);
+    println!("http {:?} {}", file, args.line);
 
     Ok(())
 }
